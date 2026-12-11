@@ -19,7 +19,7 @@ First of all, download the plugin:
 * [Get latest Legal Notices
   plugin!](https://github.com/galette-plugins/plugin-legalnotices/releases/latest)
 * [Get Legal Notices plugin nightly
-  build!](https://github.com/galette-plugins/plugin-legalnotices/releases/tag/nightly)
+  build!](https://galette.eu/download/plugins/galette-plugin-legal-notices-dev.tar.bz2)
 
 Extract the downloaded archive into Galette `plugins` directory. For example, on
 Linux (replacing *{url}* and *{version}* with the corresponding values):
