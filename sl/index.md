@@ -19,7 +19,7 @@ Najprej prenesite vtičnik:
 * [Pridobite najnovejši vtičnik za pravna
   obvestila!](https://github.com/galette-plugins/plugin-legalnotices/releases/latest)
 * [Pridobite vtičnik za pravna obvestila vsako
-  noč!](https://github.com/galette-plugins/plugin-legalnotices/releases/tag/nightly)
+  noč!](https://galette.eu/download/plugins/galette-plugin-legal-notices-dev.tar.bz2)
 
 Ekstrahirajte preneseni arhiv v imenik Galette `plugins`. Na primer v sistemu
 Linux (zamenjava *{url}* in *{version}* z ustreznima vrednostma):

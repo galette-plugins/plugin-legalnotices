@@ -19,7 +19,7 @@ Najprije preuzmite dodatak:
 * [Preuzmite najnoviji dodatak Legal
   Notices!](https://github.com/galette-plugins/plugin-legalnotices/releases/latest)
 * [Preuzmite noćnu razvojnu verziju dodatka Legal
-  Notices!](https://github.com/galette-plugins/plugin-legalnotices/releases/tag/nightly)
+  Notices!](https://galette.eu/download/plugins/galette-plugin-legal-notices-dev.tar.bz2)
 
 Raspakirajte preuzetu arhivu u Galetteovu mapu `plugins`. Primjerice, na Linuxu
 (zamijenite *{url}* i *{version}* odgovarajućim vrijednostima):
