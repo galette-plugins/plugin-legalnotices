@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-07 14:40+0200\n"
-"PO-Revision-Date: 2026-10-06 05:59+0000\n"
-"Last-Translator: Johan Cwiklinski <trasher@x-tnd.be>\n"
+"PO-Revision-Date: 2026-12-13 10:58+0000\n"
+"Last-Translator: bracodev <brayan262@gmail.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/galette/plugins-"
 "legalnotices/es/>\n"
 "Language: es\n"
@@ -17,22 +17,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../lib/GaletteLegalNotices/Controllers/MainController.php:68
 #: ../lib/GaletteLegalNotices/PluginGaletteLegalnotices.php:49
 msgid "Pages content"
-msgstr ""
+msgstr "Contenido de las páginas"
 
 #: ../lib/GaletteLegalNotices/Controllers/MainController.php:130
 #, php-format
 msgid "Invalid external URL. The \"%s\" page has not been modified."
-msgstr ""
+msgstr "URL externa no válida. La página \"%s\" no ha sido modificada."
 
 #: ../lib/GaletteLegalNotices/Controllers/MainController.php:146
 #, php-format
 msgid "The \"%s\" page has been successfully modified."
-msgstr ""
+msgstr "La página \"%s\" ha sido modificada con éxito."
 
 #: ../lib/GaletteLegalNotices/Controllers/MainController.php:153
 #, php-format
@@ -40,92 +40,97 @@ msgid ""
 "An SQL error has occurred while storing the \"%s\" page. Please try again, "
 "and contact the administrator if the problem persists."
 msgstr ""
+"Ha ocurrido un error SQL al almacenar la página \"%s\". Por favor, inténtelo "
+"de nuevo, y contacte al administrador si el problema persiste."
 
 #: ../lib/GaletteLegalNotices/Controllers/MainController.php:266
 msgid "Legal Notices settings"
-msgstr ""
+msgstr "Configuración de avisos legales"
 
 #: ../lib/GaletteLegalNotices/Controllers/MainController.php:296
 msgid "Legal Notices settings have been saved."
-msgstr ""
+msgstr "Configuración de aviso legal guardada."
 
 #: ../lib/GaletteLegalNotices/Controllers/MainController.php:299
 msgid ""
 "An SQL error has occurred while storing Legal Notices settings. Please try "
 "again, and contact the administrator if the problem persists."
 msgstr ""
+"Se ha producido un error SQL al guardar la configuración de aviso legal. Por "
+"favor, inténtelo de nuevo y póngase en contacto con el administrador si el "
+"problema persiste."
 
 #: ../lib/GaletteLegalNotices/Entity/Pages.php:93
 msgid "Your organisation phone number link"
-msgstr ""
+msgstr "Enlace al número de teléfono de su organización"
 
 #: ../lib/GaletteLegalNotices/Entity/Pages.php:97
 msgid "Your organisation email address link"
-msgstr ""
+msgstr "Enlace al correo electrónico de su organización"
 
 #: ../lib/GaletteLegalNotices/Entity/Pages.php:532
 #: ../lib/GaletteLegalNotices/PluginGaletteLegalnotices.php:89
 #: ../templates/default/scripts.html.twig:26
 msgid "Legal Information"
-msgstr ""
+msgstr "Información legal"
 
 #: ../lib/GaletteLegalNotices/Entity/Pages.php:540
 #: ../lib/GaletteLegalNotices/PluginGaletteLegalnotices.php:99
 #: ../templates/default/scripts.html.twig:22
 msgid "Terms of Service"
-msgstr ""
+msgstr "Condiciones de Servicio"
 
 #: ../lib/GaletteLegalNotices/Entity/Pages.php:548
 #: ../lib/GaletteLegalNotices/PluginGaletteLegalnotices.php:109
 #: ../templates/default/scripts.html.twig:18
 msgid "Privacy Policy"
-msgstr ""
+msgstr "Política de Privacidad"
 
 #: ../lib/GaletteLegalNotices/Entity/Pages.php:588
 msgid "Specific to the Legal Notices plugin"
-msgstr ""
+msgstr "Relativas al complemento Noticias Legales"
 
 #: ../lib/GaletteLegalNotices/PluginGaletteLegalnotices.php:67
 #: ../lib/GaletteLegalNotices/PluginGaletteLegalnotices.php:122
 #: ../lib/GaletteLegalNotices/PluginGaletteLegalnotices.php:153
 msgid "Legal Notices"
-msgstr ""
+msgstr "Noticias Legales"
 
 #: ../templates/default/legalnotices_page.html.twig:14
 msgid "Edit this page"
-msgstr ""
+msgstr "Editar esta página"
 
 #: ../templates/default/legalnotices_page.html.twig:22
 msgid "Last update"
-msgstr ""
+msgstr "Última actualización"
 
 #: ../templates/default/legalnotices_page.html.twig:26
 msgid "This page has not been translated in your language"
-msgstr ""
+msgstr "Esta página no ha sido traducida en tu idioma"
 
 #: ../templates/default/legalnotices_pages.html.twig:12
 msgid "Choose a page"
-msgstr ""
+msgstr "Elige una página"
 
 #: ../templates/default/legalnotices_pages.html.twig:18
 msgid "Language"
-msgstr ""
+msgstr "Idioma"
 
 #: ../templates/default/legalnotices_pages.html.twig:35
 msgid "Page"
-msgstr ""
+msgstr "Página"
 
 #: ../templates/default/legalnotices_pages.html.twig:62
 msgid "Page body"
-msgstr ""
+msgstr "Página principal"
 
 #: ../templates/default/legalnotices_pages.html.twig:68
 msgid "Or"
-msgstr ""
+msgstr "O"
 
 #: ../templates/default/legalnotices_pages.html.twig:73
 msgid "External URL"
-msgstr ""
+msgstr "URL externa"
 
 #: ../templates/default/legalnotices_pages.html.twig:73
 msgid ""
@@ -133,48 +138,53 @@ msgid ""
 "content defined in the previous field. Setting this option disables editing "
 "of the page body."
 msgstr ""
+"Introduce la URL a la que el usuario será redirigido en lugar de mostrar el "
+"contenido definido en el campo anterior. Al establecer esta opción, se "
+"deshabilita la edición de la página principal."
 
 #: ../templates/default/legalnotices_pages.html.twig:78
 msgid "Use a valid external URL"
-msgstr ""
+msgstr "Utiliza una URL externa válida"
 
 #: ../templates/default/legalnotices_settings.html.twig:15
 msgid "Pages"
-msgstr ""
+msgstr "Páginas"
 
 #: ../templates/default/legalnotices_settings.html.twig:20
 msgid "Enable the \"Legal Information\" page"
-msgstr ""
+msgstr "Habilitar la página \"Información legal\""
 
 #: ../templates/default/legalnotices_settings.html.twig:26
 msgid "Enable the \"Terms of Service\" page"
-msgstr ""
+msgstr "Habilitar la página \"Condiciones de servicio\""
 
 #: ../templates/default/legalnotices_settings.html.twig:32
 msgid "Enable the \"Privacy Policy\" page"
-msgstr ""
+msgstr "Habilitar la página \"Política de privacidad\""
 
 #: ../templates/default/legalnotices_settings.html.twig:39
 msgid "Move links in the \"Public pages\" menu"
-msgstr ""
+msgstr "Mover enlaces en el menú \"Páginas públicas\""
 
 #: ../templates/default/legalnotices_settings.html.twig:39
 msgid ""
 "Links are added by default in the footer. Enable this option if you want to "
 "move them in the \"Public pages\" menu."
 msgstr ""
+"Los enlaces se añaden por defecto en el pie de página. Activa esta opción si "
+"quieres moverlos al menú \"Páginas públicas\"."
 
 #: ../templates/default/legalnotices_settings.html.twig:45
 msgid "Fallback language for untranslated pages"
-msgstr ""
+msgstr "Idioma de reserva para las páginas no traducidas"
 
 #: ../templates/default/legalnotices_settings.html.twig:59
 msgid "Consent Manager Platform"
-msgstr ""
+msgstr "Plataforma de gestor de consentimiento"
 
 #: ../templates/default/legalnotices_settings.html.twig:64
 msgid "Enable the consent manager"
-msgstr ""
+msgstr "Activa el gestor de consentimiento"
 
 #: ../templates/default/legalnotices_settings.html.twig:64
 msgid ""
@@ -182,10 +192,13 @@ msgid ""
 "in the consent manager. Read the plugin documentation to learn how to do "
 "this."
 msgstr ""
+"Si activas esta opción, debes definir qué servicios deben incluirse en el "
+"gestor de consentimiento. Lee la documentación del plugin para saber cómo "
+"hacerlo."
 
 #: ../templates/default/legalnotices_settings.html.twig:71
 msgid "Hide the \"Accept all\" button"
-msgstr ""
+msgstr "Ocultar el botón \"Aceptar todo\""
 
 #: ../templates/default/legalnotices_settings.html.twig:71
 #: ../templates/default/legalnotices_settings.html.twig:78
@@ -193,24 +206,29 @@ msgid ""
 "Do not enable this option if you need to comply with the european "
 "legislation (GDPR & ePrivacy)."
 msgstr ""
+"No active esta opción si es necesario cumplir con la legislación europea "
+"(GDPR & ePrivacy)."
 
 #: ../templates/default/legalnotices_settings.html.twig:78
 msgid "Hide the \"I decline\" button"
-msgstr ""
+msgstr "Ocultar el botón \"Rechazar\""
 
 #: ../templates/default/legalnotices_settings.html.twig:85
 msgid "Enable \"localStorage\""
-msgstr ""
+msgstr "Activar \"localStorage\""
 
 #: ../templates/default/legalnotices_settings.html.twig:85
 msgid ""
 "By default, consent information is stored in the browser with a cookie. "
 "Enable this option if you want to use \"locaStorage\" instead."
 msgstr ""
+"Por defecto, la información de consentimiento se almacena en el navegador "
+"con un cookie. Habilita esta opción si quieres usar \"localStorage\" en su "
+"lugar."
 
 #: ../templates/default/legalnotices_settings.html.twig:93
 msgid "Cookie lifetime"
-msgstr ""
+msgstr "Duración de la cookie"
 
 #: ../templates/default/legalnotices_settings.html.twig:93
 msgid ""
@@ -218,26 +236,33 @@ msgid ""
 "in the browser (in days). After this period, the user's consent will be "
 "requested again."
 msgstr ""
+"Especifique la duración máxima de vida de la cookie utilizada para almacenar "
+"la información de consentimiento en el navegador (en días). Transcurrido "
+"este período, se solicitará nuevamente el consentimiento del usuario."
 
 #: ../templates/default/legalnotices_settings.html.twig:101
 msgid "Cookie domain"
-msgstr ""
+msgstr "Dominio de la cookie"
 
 #: ../templates/default/legalnotices_settings.html.twig:101
 msgid ""
 "Use this if you want to get consent once for multiple matching domains. By "
 "default, the current domain is used."
 msgstr ""
+"Utiliza esto si quieres obtener el consentimiento una sola vez para varios "
+"dominios coincidentes. Por defecto, se utiliza el dominio actual."
 
 #: ../templates/default/scripts.html.twig:35
 msgid ""
 "The consent manager could not be loaded. It may have been blocked by an ad "
 "blocker."
 msgstr ""
+"No se pudo cargar el gestor de consentimientos. Puede que haya sido "
+"bloqueado por un bloqueador de anuncios."
 
 #: ../templates/default/scripts.html.twig:56
 msgid "Services we would like to use"
-msgstr ""
+msgstr "Servicios que nos gustaría utilizar"
 
 #: ../templates/default/scripts.html.twig:57
 msgid ""
@@ -247,25 +272,29 @@ msgstr ""
 
 #: ../templates/default/scripts.html.twig:60
 msgid "Testing mode!"
-msgstr ""
+msgstr "Modo de prueba!"
 
 #: ../templates/default/scripts.html.twig:61
 msgid "There were changes since your last visit, please renew your consent."
 msgstr ""
+"Han habido cambios desde tu última visita, por favor renueva tu "
+"consentimiento."
 
 #: ../templates/default/scripts.html.twig:62
 msgid ""
 "Hi! Could we please enable some additional services for {purposes}? You can "
 "always change or withdraw your consent later."
 msgstr ""
+"¡Hola! ¿Podríamos habilitar algunos servicios adicionales para {purposes}? "
+"Puedes cambiar o retirar tu consentimiento en cualquier momento."
 
 #: ../templates/default/scripts.html.twig:63
 msgid "Let me choose"
-msgstr ""
+msgstr "Déjame elegir"
 
 #: ../templates/default/scripts.html.twig:67
 msgid "Service Provision"
-msgstr ""
+msgstr "Provisión de Servicios"
 
 #: ../templates/default/scripts.html.twig:68
 msgid ""
@@ -273,66 +302,77 @@ msgid ""
 "You cannot disable them here as the service would not work correctly "
 "otherwise."
 msgstr ""
+"Estos servicios son esenciales para el correcto funcionamiento de este sitio "
+"web. No se pueden deshabilitar aquí ya que de otro modo el servicio no "
+"funcionaría correctamente."
 
 #: ../templates/default/scripts.html.twig:71
 msgid "Performance Optimization"
-msgstr ""
+msgstr "Optimización del Desempeño"
 
 #: ../templates/default/scripts.html.twig:72
 msgid ""
 "These services process personal information to optimize the service that "
 "this website offers."
 msgstr ""
+"Estos servicios procesan información personal para optimizar el servicio que "
+"ofrece este sitio web."
 
 #: ../templates/default/scripts.html.twig:75
 msgid "Analytics"
-msgstr ""
+msgstr "Análisis"
 
 #: ../templates/default/scripts.html.twig:76
 msgid ""
 "These services process personal information to let us know how you use this "
 "website."
 msgstr ""
+"Estos servicios procesan información personal para saber cómo utiliza este "
+"sitio web."
 
 #: ../templates/default/scripts.html.twig:79
 msgid "Marketing"
-msgstr ""
+msgstr "Marketing"
 
 #: ../templates/default/scripts.html.twig:80
 msgid ""
 "These services process personal information to show you relevant content "
 "about products, services or topics that you might be interested in."
 msgstr ""
+"Estos servicios procesan información personal para mostrarle contenido "
+"relevante sobre productos, servicios o temas que podría estar interesado."
 
 #: ../templates/default/scripts.html.twig:83
 msgid "Advertising"
-msgstr ""
+msgstr "Publicidad"
 
 #: ../templates/default/scripts.html.twig:84
 msgid ""
 "These services process personal information to show you personalized or "
 "interest-based advertisements."
 msgstr ""
+"Estos servicios procesan información personal para mostrarle anuncios "
+"personalizados o basados en su interés."
 
 #: ../templates/default/scripts.html.twig:88
 msgid "service"
-msgstr ""
+msgstr "servicio"
 
 #: ../templates/default/scripts.html.twig:89
 msgid "services"
-msgstr ""
+msgstr "servicios"
 
 #: ../templates/default/scripts.html.twig:91
 msgid "That's ok"
-msgstr ""
+msgstr "Está bien"
 
 #: ../templates/default/scripts.html.twig:92
 msgid "Save"
-msgstr ""
+msgstr "guardar"
 
 #: ../templates/default/scripts.html.twig:93
 msgid "I decline"
-msgstr ""
+msgstr "me niego"
 
 #: ../templates/default/scripts.html.twig:94
 msgid "Close"
@@ -340,59 +380,59 @@ msgstr "Cerrar"
 
 #: ../templates/default/scripts.html.twig:95
 msgid "Accept all"
-msgstr ""
+msgstr "Aceptar todo"
 
 #: ../templates/default/scripts.html.twig:96
 msgid "Accept selected"
-msgstr ""
+msgstr "Aceptar seleccionados"
 
 #: ../templates/default/scripts.html.twig:99
 msgid "privacy policy"
-msgstr ""
+msgstr "política de privacidad"
 
 #: ../templates/default/scripts.html.twig:100
 msgid "To learn more, please read our {privacyPolicy}."
-msgstr ""
+msgstr "Para obtener más información, por favor lee nuestra {privacyPolicy}."
 
 #: ../templates/default/scripts.html.twig:104
 msgid "Enable or disable all services"
-msgstr ""
+msgstr "Habilitar o deshabilitar todos los servicios"
 
 #: ../templates/default/scripts.html.twig:105
 msgid "Use this switch to enable or disable all services."
-msgstr ""
+msgstr "Use this switch to enable or disable all services."
 
 #: ../templates/default/scripts.html.twig:108
 msgid "(opt-out)"
-msgstr ""
+msgstr "(opt-out)"
 
 #: ../templates/default/scripts.html.twig:109
 msgid "This service is loaded by default (but you can opt out)"
-msgstr ""
+msgstr "Este servicio se carga por defecto (pero puedes optar por no usarlo)"
 
 #: ../templates/default/scripts.html.twig:112
 msgid "(always required)"
-msgstr ""
+msgstr "(siempre requerido)"
 
 #: ../templates/default/scripts.html.twig:113
 msgid "This services is always required"
-msgstr ""
+msgstr "Este servicio es siempre requerido"
 
 #: ../templates/default/scripts.html.twig:115
 msgid "purposes:"
-msgstr ""
+msgstr "propósitos:"
 
 #: ../templates/default/scripts.html.twig:116
 msgid "purpose:"
-msgstr ""
+msgstr "propósito:"
 
 #: ../templates/default/scripts.html.twig:118
 msgid "Realized with Klaro!"
-msgstr ""
+msgstr "Realizado con Klaro!"
 
 #: ../templates/default/scripts.html.twig:120
 msgid "Do you want to load external content supplied by {title}?"
-msgstr ""
+msgstr "¿Quieres cargar contenido externo proporcionado por {title}?"
 
 #: ../templates/default/scripts.html.twig:121
 msgid "Yes"
@@ -400,14 +440,16 @@ msgstr "Si"
 
 #: ../templates/default/scripts.html.twig:122
 msgid "Always"
-msgstr ""
+msgstr "Siempre"
 
 #: ../templates/default/scripts.html.twig:134
 msgid ""
 "The cookies used by Galette do not store your personal data and do not track "
 "you."
 msgstr ""
+"Los galletas utilizadas por Galette no almacenan tus datos personales ni te "
+"rastrean."
 
 #: ../templates/default/scripts.html.twig:140
 msgid "Consent Manager"
-msgstr ""
+msgstr "Administrador de consentimiento"
