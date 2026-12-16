@@ -257,6 +257,101 @@ class MainController extends GaletteRoutingTestCase
     }
 
     /**
+     * A page refused on save is displayed again with what was entered
+     */
+    public function testInvalidUrlKeepsValues(): void
+    {
+        $this->logSuperAdmin();
+        $test_response = $this->postPage([
+            'cur_name' => 'terms-of-service',
+            'cur_lang' => \Galette\Core\I18n::DEFAULT_LANG,
+            'cur_label' => 'Terms of Service',
+            'page_body' => '<p>Kept on error</p>',
+            'external_url' => 'not an url'
+        ]);
+        $this->assertSame(301, $test_response->getStatusCode());
+        $this->expectNoLogEntry();
+        $this->assertNotSame('<p>Kept on error</p>', $this->getStoredBody('terms-of-service'));
+
+        $body = (string)$this->app->handle(
+            $this->createRequest(
+                'legalnotices_pages',
+                ['lang' => \Galette\Core\I18n::DEFAULT_LANG, 'name' => 'terms-of-service']
+            )
+        )->getBody();
+        $this->assertStringContainsString('Kept on error', $body);
+        $this->assertStringContainsString('not an url', $body);
+        $this->expectNoLogEntry();
+
+        //values are read once
+        $body = (string)$this->app->handle(
+            $this->createRequest(
+                'legalnotices_pages',
+                ['lang' => \Galette\Core\I18n::DEFAULT_LANG, 'name' => 'terms-of-service']
+            )
+        )->getBody();
+        $this->assertStringNotContainsString('Kept on error', $body);
+        $this->expectNoLogEntry();
+    }
+
+    /**
+     * Staff members edit pages, but cannot change settings
+     */
+    public function testStaffPermissions(): void
+    {
+        $member_one = $this->getMemberOne();
+        $staff_member = $this->getStaffMember($member_one);
+        try {
+            $mdata = $this->dataAdherentOne();
+            $this->assertTrue($this->login->login($mdata['login_adh'], $mdata['mdp_adh']));
+            $this->assertTrue($this->login->isStaff());
+            $this->assertFalse($this->login->isAdmin());
+
+            $test_response = $this->app->handle($this->createRequest('legalnotices_pages'));
+            $this->assertSame(200, $test_response->getStatusCode());
+
+            $test_response = $this->app->handle($this->createRequest('legalnotices_settings'));
+            $this->assertNotSame(200, $test_response->getStatusCode());
+
+            $request = $this->createRequest('legalnotices_store_settings', [], 'POST')->withParsedBody([
+                'enable_cmp' => '1'
+            ]);
+            $test_response = $this->app->handle($request);
+            $this->assertNotSame(301, $test_response->getStatusCode());
+            $this->assertSame('0', $this->getSetting('enable_cmp'));
+        } finally {
+            $this->login->logout();
+            $this->resetStaffStatus($staff_member, $member_one);
+        }
+    }
+
+    /**
+     * Routes are read from the controller attributes
+     */
+    public function testRoutes(): void
+    {
+        foreach (
+            [
+                'legalnotices_settings' => '/plugins/legalnotices/settings',
+                'legalnotices_store_settings' => '/plugins/legalnotices/settings',
+                'legalnotices_pages' => '/plugins/legalnotices/pages',
+                'legalnotices_page_change' => '/plugins/legalnotices/pages/change',
+                'legalnotices_page_edit' => '/plugins/legalnotices/pages',
+            ] as $name => $path
+        ) {
+            $this->assertStringEndsWith($path, $this->routeparser->urlFor($name), $name);
+        }
+        $this->assertStringEndsWith(
+            '/plugins/legalnotices/pages/fr_FR/privacy-policy',
+            $this->routeparser->urlFor('legalnotices_pages', ['lang' => 'fr_FR', 'name' => 'privacy-policy'])
+        );
+        $this->assertStringEndsWith(
+            '/plugins/legalnotices/privacy-policy',
+            $this->routeparser->urlFor('legalnotices_page', ['name' => 'privacy-policy'])
+        );
+    }
+
+    /**
      * Displaying a page does not load every language
      */
     public function testViewPageLoadsOneLanguage(): void
@@ -290,6 +385,9 @@ class MainController extends GaletteRoutingTestCase
         $this->expectNoLogEntry();
         $body = (string)$test_response->getBody();
         $this->assertStringContainsString('ok: "That\\u0027s\\u0020ok"', $body);
+        //consent manager runs under the Content Security Policy
+        $this->assertMatchesRegularExpression('/<script nonce="[^"]+" defer src="[^"]+klaro-no-css\.js">/', $body);
+        $this->assertStringNotContainsString('openConsentManager();" href', $body);
         $this->assertStringNotContainsString('footer_links.insertAdjacentHTML', $body);
     }
 }
