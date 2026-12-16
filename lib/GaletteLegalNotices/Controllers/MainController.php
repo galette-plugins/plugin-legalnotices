@@ -45,7 +45,7 @@ class MainController extends AbstractPluginController
         $lang ??= $this->preferences->pref_lang;
         $name ??= Pages::DEFAULT_NAME;
 
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->factory->make(Pages::class);
         //all pages are listed
         $pages->checkUpdate();
 
@@ -102,7 +102,7 @@ class MainController extends AbstractPluginController
     public function editPage(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->factory->make(Pages::class);
         $invalid_url = false;
         $errors_detected = [];
 
@@ -192,7 +192,7 @@ class MainController extends AbstractPluginController
     {
         $lang = $i18n->getID();
         $login = $this->login;
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->factory->make(Pages::class);
         $plugin_settings = new Settings($this->zdb);
         $translated = true;
 

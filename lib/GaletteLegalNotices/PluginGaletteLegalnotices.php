@@ -32,6 +32,14 @@ class PluginGaletteLegalnotices extends GalettePlugin implements MenuProviderInt
     #[Inject]
     private readonly Db $zdb; //@phpstan-ignore-line injected from DI
 
+    #[Inject]
+    private readonly Login $login; //@phpstan-ignore-line injected from DI
+
+    #[Inject]
+    private readonly Preferences $preferences; //@phpstan-ignore-line injected from DI
+
+    private ?Settings $settings = null;
+
     /**
      * Get plugins menus
      *
@@ -39,8 +47,7 @@ class PluginGaletteLegalnotices extends GalettePlugin implements MenuProviderInt
      */
     public function getMenus(): array
     {
-        /** @var Login $login */
-        global $login;
+        $login = $this->login;
         $menus = [];
         $items = [];
 
@@ -80,7 +87,7 @@ class PluginGaletteLegalnotices extends GalettePlugin implements MenuProviderInt
      */
     public function getPublicMenus(): array
     {
-        $settings = new Settings($this->zdb);
+        $settings = $this->getSettings();
         $items = [];
         $children = [];
 
@@ -156,14 +163,9 @@ class PluginGaletteLegalnotices extends GalettePlugin implements MenuProviderInt
     /**
      * Get footer links visibility
      */
-    public static function getLinksVisibility(): bool
+    public function getLinksVisibility(): bool
     {
-        /**
-         * @var Preferences $preferences
-         * @var Login $login
-         */
-        global $preferences, $login;
-        return $preferences->showPublicPage($login, 'pref_legalnotices_publicpages_visibility_notices');
+        return $this->preferences->showPublicPage($this->login, 'pref_legalnotices_publicpages_visibility_notices');
     }
 
     /**
@@ -171,12 +173,17 @@ class PluginGaletteLegalnotices extends GalettePlugin implements MenuProviderInt
      *
      * @return array<string>
      */
-    public static function getPluginSettings(): array
+    public function getPluginSettings(): array
     {
-        /** @var Db $zdb */
-        global $zdb;
-        $settings = new Settings($zdb);
-        return $settings->getSettings();
+        return $this->getSettings()->getSettings();
+    }
+
+    /**
+     * Get plugin settings, read once
+     */
+    private function getSettings(): Settings
+    {
+        return $this->settings ??= new Settings($this->zdb);
     }
 
     /**

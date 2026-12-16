@@ -73,7 +73,7 @@ class MainController extends GaletteRoutingTestCase
      */
     public function testStoredContentIsCleaned(): void
     {
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->container->make(Pages::class);
         $pages->getPages('legal-information', \Galette\Core\I18n::DEFAULT_LANG);
         $this->assertTrue(
             $pages->storePageContent(
@@ -98,7 +98,7 @@ class MainController extends GaletteRoutingTestCase
         $this->preferences->pref_email_nom = 'Galette';
         $this->preferences->pref_org_email = 'contact@example.org';
         $this->setSetting('enable_legal_information', '1');
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->container->make(Pages::class);
         $pages->getPages('legal-information', \Galette\Core\I18n::DEFAULT_LANG);
         $update = $this->zdb->update(LEGALNOTICES_PREFIX . Pages::TABLE);
         $update
@@ -190,7 +190,7 @@ class MainController extends GaletteRoutingTestCase
     public function testExternalUrl(): void
     {
         $this->setSetting('enable_legal_information', '1');
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->container->make(Pages::class);
         $pages->getPages('legal-information', \Galette\Core\I18n::DEFAULT_LANG);
         $pages->storePageContent(
             name: 'legal-information',
@@ -264,7 +264,7 @@ class MainController extends GaletteRoutingTestCase
         global $galette_log_var;
 
         $this->setSetting('enable_legal_information', '1');
-        (new Pages($this->preferences, $this->routeparser))->installInit();
+        ($this->container->make(Pages::class))->installInit();
 
         $galette_log_var = null;
         $test_response = $this->app->handle(

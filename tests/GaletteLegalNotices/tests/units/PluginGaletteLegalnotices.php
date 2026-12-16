@@ -112,10 +112,10 @@ class PluginGaletteLegalnotices extends GaletteTestCase
         $this->setSetting('enable_legal_information', '1');
         $this->assertSame(['legalnotices_page'], array_map(
             fn($item) => $item['route']['name'],
-            $plugin->getPublicMenuItems()
+            $plugin->getPublicMenuItems($this->preferences, $this->login)
         ));
 
         $this->setRawPreference($name, \Galette\Enums\PublicPageVisibility::Inherit->value);
-        $this->assertSame([], $plugin->getPublicMenuItems());
+        $this->assertSame([], $plugin->getPublicMenuItems($this->preferences, $this->login));
     }
 }
