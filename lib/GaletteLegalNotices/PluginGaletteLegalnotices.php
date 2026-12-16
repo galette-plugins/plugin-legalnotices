@@ -11,9 +11,13 @@ declare(strict_types=1);
 namespace GaletteLegalNotices;
 
 use DI\Attribute\Inject;
+use Galette\Access\AccessControl;
+use Galette\Access\Permission;
+use Galette\Core\Authentication;
 use Galette\Core\Db;
 use Galette\Core\Login;
 use Galette\Core\Plugins\MenuProviderInterface;
+use Galette\Core\Plugins\PermissionsProviderInterface;
 use Galette\Core\Plugins\PublicPagesProviderInterface;
 use Galette\Core\GalettePlugin;
 use Galette\Core\Preferences;
@@ -27,7 +31,10 @@ use GaletteLegalNotices\Entity\Settings;
  * @author Guillaume AGNIERAY <dev@agnieray.net>
  */
 
-class PluginGaletteLegalnotices extends GalettePlugin implements MenuProviderInterface, PublicPagesProviderInterface
+class PluginGaletteLegalnotices extends GalettePlugin implements
+    MenuProviderInterface,
+    PublicPagesProviderInterface,
+    PermissionsProviderInterface
 {
     #[Inject]
     private readonly Db $zdb; //@phpstan-ignore-line injected from DI
@@ -38,7 +45,33 @@ class PluginGaletteLegalnotices extends GalettePlugin implements MenuProviderInt
     #[Inject]
     private readonly Preferences $preferences; //@phpstan-ignore-line injected from DI
 
+    #[Inject]
+    private readonly AccessControl $accessControl; //@phpstan-ignore-line injected from DI
+
     private ?Settings $settings = null;
+
+    /**
+     * Get the permissions the plugin declares
+     *
+     * @return array<Permission>
+     */
+    public function getPermissions(): array
+    {
+        return [
+            new Permission(
+                name: 'legalnotices:pages',
+                label: _T('Edit legal notices pages', 'legalnotices'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            ),
+            new Permission(
+                name: 'legalnotices:configure',
+                label: _T('Choose legal notices pages and configure the consent manager', 'legalnotices'),
+                level: Authentication::ACCESS_ADMIN,
+                group: false
+            ),
+        ];
+    }
 
     /**
      * Get plugins menus
@@ -47,33 +80,37 @@ class PluginGaletteLegalnotices extends GalettePlugin implements MenuProviderInt
      */
     public function getMenus(): array
     {
-        $login = $this->login;
         $menus = [];
-        $items = [];
 
-        if ($login->isAdmin() || $login->isStaff()) {
-            $items[] = [
-                'label' => _T("Pages content", "legalnotices"),
-                'route' => [
-                    'name' => 'legalnotices_pages'
-                ]
-            ];
-        }
-
-        if ($login->isAdmin()) {
-            $items[] = [
-                'label' => _T("Settings"),
-                'route' => [
-                    'name' => 'legalnotices_settings'
-                ]
-            ];
-        }
-
-        if ($login->isAdmin() || $login->isStaff()) {
+        if ($this->accessControl->can('legalnotices:pages')) {
             $menus['plugin_legalnotices'] = [
                 'title' => _T("Legal Notices", "legalnotices"),
                 'icon' => 'balance scale',
-                'items' => $items
+                'items' => [
+                    [
+                        'label' => _T("Pages content", "legalnotices"),
+                        'route' => [
+                            'name' => 'legalnotices_pages'
+                        ]
+                    ]
+                ]
+            ];
+        }
+
+        //settings go to the configuration menu, among other plugins ones
+        if ($this->accessControl->can('legalnotices:configure')) {
+            $menus['configuration'] = [
+                'title' => _T("Legal Notices", "legalnotices"),
+                'items' => [
+                    [
+                        'label' => _T("Legal Notices", "legalnotices"),
+                        'title' => _T("Legal Notices settings", "legalnotices"),
+                        'route' => [
+                            'name' => 'legalnotices_settings'
+                        ],
+                        'keywords' => [_T("Consent Manager", "legalnotices")]
+                    ]
+                ]
             ];
         }
 

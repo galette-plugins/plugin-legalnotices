@@ -19,11 +19,11 @@ return new PluginDefinition(
     route: 'legalnotices',                   //Routing name and translation domain
     date: '2026-10-08',                      //Release date
     acls: [                                  //Permissions needed
-        'legalnotices_settings' => 'admin',
-        'legalnotices_store_settings' => 'admin',
-        'legalnotices_pages' => 'staff',
-        'legalnotices_page_change' => 'staff',
-        'legalnotices_page_edit' => 'staff'
+        'legalnotices_settings' => 'legalnotices:configure',
+        'legalnotices_store_settings' => 'legalnotices:configure',
+        'legalnotices_pages' => 'legalnotices:pages',
+        'legalnotices_page_change' => 'legalnotices:pages',
+        'legalnotices_page_edit' => 'legalnotices:pages'
     ],
     priority: 9999,                          //Priority
     dbver: 1.00                              //DB version
