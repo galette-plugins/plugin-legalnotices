@@ -7,7 +7,7 @@
 {% extends 'page.html.twig' %}
 
 {% block content %}
-    {% if login.isAdmin() %}
+    {% if can('legalnotices:configure') %}
         <form action="{{ url_for("legalnotices_store_settings") }}" method="post" enctype="multipart/form-data" class="ui form">
             <div class="ui segment">
                 <h2 class="ui horizontal left aligned divider tiny header">

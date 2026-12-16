@@ -288,7 +288,7 @@ class MainController extends AbstractPluginController
         $plugin_settings = new Settings($this->zdb);
         $errors_detected = [];
 
-        if ($this->login->isAdmin()) {
+        if ($this->accessControl->can('legalnotices:configure')) {
             $plugin_settings->check($post);
             $stored = $plugin_settings->store();
             if ($stored) {

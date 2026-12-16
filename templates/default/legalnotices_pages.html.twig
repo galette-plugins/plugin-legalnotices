@@ -7,7 +7,7 @@
 {% extends 'page.html.twig' %}
 
 {% block content %}
-    {% if login.isAdmin() or login.isStaff() %}
+    {% if can('legalnotices:pages') %}
         <div class="ui top attached accordion-styled header">
             {{ _T("Choose a page", "legalnotices") }}
         </div>
