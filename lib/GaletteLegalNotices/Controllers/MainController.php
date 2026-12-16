@@ -13,6 +13,7 @@ namespace GaletteLegalNotices\Controllers;
 use DI\Attribute\Inject;
 use Galette\Core\I18n;
 use Galette\Controllers\AbstractPluginController;
+use Galette\Controllers\Attributes\Route;
 use GaletteLegalNotices\Entity\Pages;
 use GaletteLegalNotices\Entity\Settings;
 use Slim\Exception\HttpNotFoundException;
@@ -40,6 +41,7 @@ class MainController extends AbstractPluginController
      * @param ?string $lang Language
      * @param ?string $name Page name
      */
+    #[Route(name: 'legalnotices_pages', pattern: '/pages[/{lang}/{name}]')]
     public function listPages(Response $response, ?string $lang = null, ?string $name = null): Response
     {
         $lang ??= $this->preferences->pref_lang;
@@ -79,6 +81,7 @@ class MainController extends AbstractPluginController
     /**
      * Change page
      */
+    #[Route(name: 'legalnotices_page_change', pattern: '/pages/change', methods: 'POST')]
     public function changePage(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -99,6 +102,7 @@ class MainController extends AbstractPluginController
     /**
      * Edit page
      */
+    #[Route(name: 'legalnotices_page_edit', pattern: '/pages', methods: 'POST')]
     public function editPage(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -188,6 +192,7 @@ class MainController extends AbstractPluginController
      *
      * @param string|null $name One of 'legal-information', 'terms-of-service' or 'privacy-policy'
      */
+    #[Route(name: 'legalnotices_page', pattern: '/{name:legal-information|terms-of-service|privacy-policy}', requiresAuth: false)]
     public function viewPage(Request $request, Response $response, I18n $i18n, ?string $name = null): Response
     {
         $lang = $i18n->getID();
@@ -243,6 +248,7 @@ class MainController extends AbstractPluginController
     /**
      * Settings
      */
+    #[Route(name: 'legalnotices_settings', pattern: '/settings')]
     public function settings(Response $response): Response
     {
         $plugin_settings = new Settings($this->zdb);
@@ -275,6 +281,7 @@ class MainController extends AbstractPluginController
     /**
      * Store Settings
      */
+    #[Route(name: 'legalnotices_store_settings', pattern: '/settings', methods: 'POST')]
     public function storeSettings(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
