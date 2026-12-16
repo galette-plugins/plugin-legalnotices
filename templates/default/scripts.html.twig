@@ -4,8 +4,9 @@
  # SPDX-License-Identifier: GPL-3.0-or-later
  #}
 
-{% set settings = callstatic('\\GaletteLegalNotices\\PluginGaletteLegalnotices', 'getPluginSettings') %}
-{% set links_visibility = callstatic('\\GaletteLegalNotices\\PluginGaletteLegalnotices', 'getLinksVisibility') %}
+{% set legalnotices = plugins.getPlugin(module_id) %}
+{% set settings = legalnotices.getPluginSettings() %}
+{% set links_visibility = legalnotices.getLinksVisibility() %}
 {% set show_links = settings.publicpage_links != '1' or (settings.publicpage_links == '1' and preferences.pref_bool_publicpages != '1') or ext_auth is defined %}
 {% set public_pages_disabled = not links_visibility and preferences.pref_bool_publicpages != '1' %}
 

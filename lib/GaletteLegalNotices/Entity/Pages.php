@@ -11,7 +11,9 @@ declare(strict_types=1);
 namespace GaletteLegalNotices\Entity;
 
 use ArrayObject;
+use Galette\Core\Db;
 use Galette\Core\I18n;
+use Galette\Core\Login;
 use Galette\Core\Preferences;
 use Galette\Features\Replacements;
 use Galette\Util\Html;
@@ -50,19 +52,25 @@ class Pages
     /**
      * Main constructor
      *
-     * @param Preferences      $preferences Galette's preferences
-     * @param RouteParser|null $routeparser RouteParser instance
+     * @param Db          $zdb         Database instance
+     * @param Preferences $preferences Galette's preferences
+     * @param Login       $login       Current login
+     * @param I18n        $i18n        I18n instance
+     * @param RouteParser $routeparser RouteParser instance
      */
-    public function __construct(Preferences $preferences, ?RouteParser $routeparser = null)
-    {
-        global $zdb, $login, $container;
+    public function __construct(
+        Db $zdb,
+        Preferences $preferences,
+        Login $login,
+        I18n $i18n,
+        RouteParser $routeparser
+    ) {
         $this->preferences = $preferences;
-        $routeparser ??= $container->get(RouteParser::class);
-        $login ??= $container->get('login');
         $this->routeparser = $routeparser;
         $this
             ->setDb($zdb)
-            ->setLogin($login);
+            ->setLogin($login)
+            ->setI18n($i18n);
 
         $this->setPatterns(
             $this->getMainPatterns()
@@ -292,11 +300,8 @@ class Pages
      */
     public function getPages(string $name, string $lang): ArrayObject
     {
-        /** @var I18n $i18n */
-        global $i18n;
-
         // Check if language is set and exists
-        $langs = $i18n->getList();
+        $langs = $this->i18n->getList();
         $is_lang_ok = false;
         foreach ($langs as $l) {
             if ($lang === $l->getID()) {
@@ -311,7 +316,7 @@ class Pages
                 . ' does not exists. Falling back to default Galette lang.',
                 Analog::ERROR
             );
-            $lang = $i18n->getID();
+            $lang = $this->i18n->getID();
         }
 
         try {
@@ -492,11 +497,8 @@ class Pages
      */
     public function getAllDefaults(): array
     {
-        /** @var I18n $i18n */
-        global $i18n;
-
         $all = [];
-        foreach (array_keys($i18n->getArrayList()) as $lang) {
+        foreach (array_keys($this->i18n->getArrayList()) as $lang) {
             $all = array_merge($all, $this->getDefaultPages($lang));
         }
 
@@ -512,12 +514,9 @@ class Pages
      */
     public function getDefaultPages(string $lang): array
     {
-        /** @var I18n $i18n */
-        global $i18n;
+        $current_lang = $this->i18n->getID();
 
-        $current_lang = $i18n->getID();
-
-        $i18n->changeLanguage($lang);
+        $this->i18n->changeLanguage($lang);
 
         $pages_fields = [
             [
@@ -554,7 +553,7 @@ class Pages
         }
 
         // Reset to current lang
-        $i18n->changeLanguage($current_lang);
+        $this->i18n->changeLanguage($current_lang);
         return $pages;
     }
 

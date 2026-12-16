@@ -37,9 +37,7 @@ class Pages extends GaletteTestCase
     public function testGetList(): void
     {
         $count_pages = 3;
-        $pages = new \GaletteLegalNotices\Entity\Pages(
-            $this->preferences
-        );
+        $pages = $this->container->make(\GaletteLegalNotices\Entity\Pages::class);
         $pages->installInit();
 
         $list = $pages->getDefaultPages(\Galette\Core\I18n::DEFAULT_LANG);
@@ -83,9 +81,7 @@ class Pages extends GaletteTestCase
      */
     public function testExpectedPatterns(): void
     {
-        $pages = new \GaletteLegalNotices\Entity\Pages(
-            $this->preferences
-        );
+        $pages = $this->container->make(\GaletteLegalNotices\Entity\Pages::class);
 
         $pages_expected = [
             'asso_name' => '/{ASSO_NAME}/',
@@ -113,9 +109,7 @@ class Pages extends GaletteTestCase
     {
         $page_body = '{ASSO_NAME} | {ASSO_PHONE_LINK} | {ASSO_EMAIL_LINK}';
         $this->preferences->pref_org_email = 'contact@galette.eu';
-        $pages = new \GaletteLegalNotices\Entity\Pages(
-            $this->preferences
-        );
+        $pages = $this->container->make(\GaletteLegalNotices\Entity\Pages::class);
 
         $pages->storePageContent(name: 'legal-information', lang: 'en_US', body: $page_body, url: '');
         $pages->getPages('legal-information', 'en_US');
@@ -127,9 +121,7 @@ class Pages extends GaletteTestCase
         );
 
         $this->preferences->pref_org_phone_number = '+00 0 00 00 00 00';
-        $pages = new \GaletteLegalNotices\Entity\Pages(
-            $this->preferences
-        );
+        $pages = $this->container->make(\GaletteLegalNotices\Entity\Pages::class);
         $pages->getPages('legal-information', 'en_US');
         $this->assertSame(
             'Galette | '
