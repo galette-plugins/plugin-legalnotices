@@ -11,7 +11,7 @@
 {% set public_pages_disabled = not links_visibility and preferences.pref_bool_publicpages != '1' %}
 
 {% if settings.enable_cmp == '1' or show_links %}
-    <script type="text/javascript">
+    <script nonce="{{ csp_nonce() }}">
         //not every page has a footer
         let footer_links = document.querySelector('.page-footer .horizontal.bulleted.link.list');
     {% if show_links %}
@@ -138,13 +138,17 @@
                 }
             ]
         };
-        let cmp_link = '<a class="item" onclick="openConsentManager();" href="#"><i class="shield alternate icon" aria-hidden="true"></i>{{ _T("Consent Manager", "legalnotices") }}</a>';
+        let cmp_link = '<a class="item legalnotices-cmp" href="#"><i class="shield alternate icon" aria-hidden="true"></i>{{ _T("Consent Manager", "legalnotices") }}</a>';
         footer_links?.insertAdjacentHTML('beforeend', cmp_link);
+        footer_links?.querySelector('.legalnotices-cmp')?.addEventListener('click', function (event) {
+            event.preventDefault();
+            openConsentManager();
+        });
     {% endif %}
     </script>
 
     {% if settings.enable_cmp == '1' %}
-        <script defer type="application/javascript" src="{{ url_for('plugin_res', {'plugin': module_id, 'path': 'js/klaro-no-css.js'}) }}"></script>
+        <script nonce="{{ csp_nonce() }}" defer src="{{ url_for('plugin_res', {'plugin': module_id, 'path': 'js/klaro-no-css.js'}) }}"></script>
         {% include '@PluginGaletteLegalnotices/local_klaro_config.html.twig' ignore missing %}
     {% endif %}
 {% endif %}
