@@ -49,9 +49,9 @@ class MainController extends AbstractPluginController
         //all pages are listed
         $pages->checkUpdate();
 
-        if ($this->session->page_settings) {
-            $page = new \ArrayObject($this->session->page_settings);
-            $this->session->page_settings = null;
+        $kept = $this->pullFormValues('legalnotices_page');
+        if ($kept !== null) {
+            $page = new \ArrayObject($kept);
         } else {
             $page = $pages->getPages($name, $lang);
         }
@@ -152,14 +152,14 @@ class MainController extends AbstractPluginController
         }
 
         if (!empty($errors_detected)) {
-            $this->session->page_settings = [
+            $this->keepFormValues('legalnotices_page', [
                 'name' => $cur_name,
                 'lang' => $cur_lang,
                 'body' => $body,
                 'url' => $url,
                 'label' => $post['cur_label'],
                 'invalid_url' => $invalid_url,
-            ];
+            ]);
 
             foreach ($errors_detected as $error) {
                 $this->flash->addMessage(
@@ -247,12 +247,10 @@ class MainController extends AbstractPluginController
     {
         $plugin_settings = new Settings($this->zdb);
         $settings_fields = $plugin_settings->getFieldsNames();
-        $settings = [];
+        $settings = $this->pullFormValues('legalnotices_settings');
 
-        if ($this->session->entered_settings) {
-            $settings = $this->session->entered_settings;
-            $this->session->entered_settings = null;
-        } else {
+        if ($settings === null) {
+            $settings = [];
             foreach ($settings_fields as $fieldname) {
                 $settings[$fieldname] = $plugin_settings->$fieldname;
             }
@@ -297,7 +295,7 @@ class MainController extends AbstractPluginController
         }
 
         if ($errors_detected !== []) {
-            $this->session->entered_settings = $post;
+            $this->keepFormValues('legalnotices_settings', $post);
             foreach ($errors_detected as $error) {
                 $this->flash->addMessage(
                     'error_detected',
