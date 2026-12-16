@@ -30,7 +30,7 @@
 {% endblock %}
 
 {% block javascripts %}
-    <script type="text/javascript">
+    <script nonce="{{ csp_nonce() }}">
         document.querySelectorAll('span.obfuscate').forEach(function (element) {
             const _dot = element.querySelector('span.p');
             _dot.replaceWith('.');

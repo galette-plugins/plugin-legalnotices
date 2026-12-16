@@ -114,7 +114,7 @@
 {% endblock %}
 
 {% block javascripts %}
-        <script type="text/javascript">
+        <script nonce="{{ csp_nonce() }}">
             $(function(){
                 let _enable_localstorage = document.getElementById('enable_localstorage');
                 let _cookie_expiration = document.getElementById('cookie_expiration_field');
