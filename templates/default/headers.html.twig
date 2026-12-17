@@ -4,7 +4,8 @@
  # SPDX-License-Identifier: GPL-3.0-or-later
  #}
 
-{% set settings = callstatic('\\GaletteLegalNotices\\PluginGaletteLegalnotices', 'getPluginSettings') %}
+{% set legalnotices = plugins.getPlugin(module_id) %}
+{% set settings = legalnotices.getPluginSettings() %}
 
 {% if settings.enable_cmp == '1' %}
     <link rel="stylesheet" type="text/css" href="{{ url_for("plugin_res", {"plugin": module_id, "path": "klaro.min.css"}) }}"/>
