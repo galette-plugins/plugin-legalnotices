@@ -1,136 +1,56 @@
 ---
 title: Galette Legal Notices
-description: Plugin to manage legal notices
+description: The legal pages of your association, inside Galette
 ---
 
-This plugin provides:
+Legal information, terms of service, privacy policy: write them in Galette, your
+visitors find them at the bottom of the pages.
 
-* up to **3 pages** to write down legal notices :
-  - *Legal Information* (for all common legal notices)
-  - *Terms of Service* (in case you need to provide such terms)
-  - *Privacy Policy* (for all notices regarding personal data processing and the use of cookies)
-* a **Consent Management Platform** (for advanced users)
+![The legal information page of a garden club, with links to the three pages in the footer](images/home/page.png)
 
-## Installation
+## Three pages, ready to write
 
-First of all, download the plugin:
+* **Only the ones you need** Legal information, terms of service, privacy policy: you enable them one by one.
+* **Details that follow** The name, address and email of the association come from your settings. They change there, the pages follow.
+* **Already written elsewhere?** Enter the address of the page, and visitors are sent there.
 
-* [Get latest Legal Notices plugin!](https://github.com/galette-plugins/plugin-legalnotices/releases/latest)
-* [Get Legal Notices plugin nightly build!](https://galette.eu/download/plugins/galette-plugin-legal-notices-dev.tar.bz2)
+![The editor: a language, a page, and a text where the name and the address of the association fill in by themselves](images/home/editor.png)
 
-Extract the downloaded archive into Galette `plugins` directory. For example, on Linux (replacing *{url}* and *{version}* with the corresponding values):
+## Everyone reads their own language
 
-```
-$ cd /var/www/html/galette/plugins
-$ wget {url}
-$ tar xjvf galette-plugin-legal-notices-{version}.tar.bz2
-```
+* **One text for each language** Write the pages in every language your members use.
+* **Never an empty page** When a translation is missing, the language you chose as a fallback is shown.
+* **Links in the right place** In the footer, or in the menu of public pages.
 
-## Database initialisation
+![The settings: the three pages are enabled, and English is the fallback language](images/home/settings.png)
 
-In order to work, this plugin requires several tables in the database. See the [Galette plugins management interface](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
+## Ask before you measure
 
-And that’s it; the *Legal Notices* plugin is installed. :)
+* **Consent comes first** Audience measurement, for example, waits until the visitor agrees.
+* **Free to change their mind** A link in the footer opens the choices again.
+* **For advanced users** Each service is declared with a few lines of JavaScript. The documentation shows how.
 
-## Plugin usage
+![The consent window: Galette is always required, analytics can be declined](images/home/consent.png)
 
-Once the plugin is installed, a *Legal Notices* group is added to the Galette menu when a user is logged-in, allowing administrators and staff members to define the settings of the plugin and edit the content of the pages.
+## Who does what?
 
-![Plugin's menu](images/menu.jpg)
+### Staff members
 
-### Settings
+They write the pages, in each language.
 
-![Settings screen](images/settings.jpg)
+### Administrators
 
-Several settings allow to change the plugin's behavior:
+They choose which pages are shown, where the links go, and whether consent is
+asked for.
 
-* **Enable the "Legal Information" page**
-* **Enable the "Terms of Service" page**
-* **Enable the "Privacy Policy" page**
-* **Move links in the "Public pages" menu** : links are added by default in the footer. Enable this option if you want to move them in the "Public pages" menu.
-* **Fallback language for untranslated pages**
-* **Enable the consent manager**
-* **Hide the "Accept all" button** : do not enable this option if you need to comply with the european legislation (GDPR & ePrivacy).
-* **Hide the "I decline" button** : do not enable this option if you need to comply with the european legislation (GDPR & ePrivacy).
-* **Cookie lifetime** : specify the maximum lifetime of the cookie used to store consent information in the browser (in days). After this period, the user's consent will be requested again.
-* **Cookie domain** : use this if you want to get consent once for multiple matching domains. This supposes you are using Klaro! too on the other domains. By default, the current domain is used.
-* **Enable "localStorage"** : by default, consent information is stored in the browser with a cookie. Enable this option if you want to use "locaStorage" instead.
+### Visitors
 
-### Pages content
+They read the pages, and decide which services they accept.
 
-![Pages content screen](images/content.jpg)
+## Ready to put it in writing?
 
-The content of each **page** can be edited in every available **language**.
+The plugin brings the pages, the words are yours: what they must say depends on
+your country and on your association. It is free and open source, and was created
+by Guillaume Agnieray.
 
-It is possible to edit the **page body** with the WYSIWYG editor. The following replacements values can be used (refer to the inline help from the user interface to get details) :
-
-* `{ASSO_NAME}`
-* `{ASSO_SLOGAN}`
-* `{ASSO_ADDRESS}`
-* `{ASSO_ADDRESS_MULTI}`
-* `{ASSO_PHONE}`
-* `{ASSO_EMAIL}`
-* `{ASSO_WEBSITE}`
-* `{ASSO_PHONE_LINK}`
-* `{ASSO_EMAIL_LINK}`
-
-It is also possible to define an **external URL** when such a page already exists (on the association's website, for example). If it is defined, editing of the page body will be disabled, and users will be redirected to this URL.
-
-If both fields remain empty, the content of the *fallback language* chosen in the settings will be displayed to the users.
-
-### About the Consent Manager Platform
-
-> **Note** — Using the Consent Management Plateform (CMP) requires that you understand and know how to write JavaScript code.
-
-Enabling the CMP in the settings does nothing useful on its own. By default, it will only display a message about the functional cookies stored by Galette.
-
-![Consent Manager modal](images/cmp-modal.jpg)
-
-It will also add a link in the footer to open the Consent Manager after consent has already been received.
-
-![CMP link in footer](images/cmp-footer.jpg)
-
-Thus, the CMP is only useful when you add additional external services for which user consent is required to enable them in Galette, such as an analytics service.
-
-![CMP message](images/cmp-message.jpg)
-
-### How to add an external service ?
-
-> **Note** — This plugin uses [Klaro!](https://github.com/klaro-org/klaro-js) as its Consent Management Platform (CMP). The following code examples describe how to add a simple additional service. Please, read [Klaro! documentation](https://klaro.org/docs) for further details and a better understanding.
-
-1. First, you have to create a custom template file named `local_klaro_config.html.twig` in the `templates/default` folder of the plugin.
-
-2. Then, you need to add the service in the CMP. Use the following code in your custom template file (adjust it to your needs ; you can find more details in the documentation of the CMP ; please read the [Annotated Config File](https://klaro.org/docs/integration/annotated-configuration)).
-
-   Example :
-
-   ```
-   <script type="text/javascript">
-       let matomo = {
-           name: 'matomo',
-           purposes: ['analytics'],
-           translations: {
-               zz: {
-                   title: 'Matomo'
-               }
-           }
-       };
-       klaroConfig.services.push(matomo);
-   </script>
-   ```
-
-   The plugin provides several predefined `purposes` to organize addtional services in the Consent Manager :
-
-   * `functional` (services in this category are mandatory and cannot be declined by the user)
-   * `performance`
-   * `analytics`
-   * `marketing`
-   * `advertising`
-
-3. Finally, you need to add in your custom template file the code provided by the service, *but with minor changes* to the attributes of the `script` tag (for more explanations, read the second part of the [Getting Started](https://klaro.org/docs/getting-started) chapter in the documentation of the CMP).
-
-   Example :
-
-   ```
-   <script type="text/plain" data-type="application/javascript" data-src="https://YOUR_MATOMO_URL" data-name="matomo"></script>
-   ```
+**[Read the documentation](documentation.html)** [Ask a question](https://github.com/galette-plugins/plugin-legalnotices/issues)
