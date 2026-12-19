@@ -25,5 +25,7 @@ $this->register(
         'legalnotices_page_edit' => 'staff'
     ],
     priority: 9999,                          //Priority
-    dbver: 1.00                              //DB version
+    dbver: 1.00,                             //DB version
+    //the archive is named legal-notices, the repository is not
+    repository: 'galette-plugins/plugin-legalnotices'
 );
