@@ -1,28 +1,28 @@
 ---
 title: Galette Legal Notices
-description: Plugin to manage legal notices
+description: Insticksmodul för att hantera juridisk information
 ---
 
-This plugin provides:
+Insticksmodulen ger
 
-* up to **3 pages** to write down legal notices :
-  - *Legal Information* (for all common legal notices)
-  - *Terms of Service* (in case you need to provide such terms)
-  - *Privacy Policy* (for all notices regarding personal data processing and the
-    use of cookies)
-* a **Consent Management Platform** (for advanced users)
+* upp till **3 sidor** för juridisk information:
+  - *Juridisk information* (för allmän juridisk information)
+  - *Användarvillkor* (om sådana villkor behövs)
+  - *Integritetspolicy* (för information om behandling av personuppgifter och
+    användning av cookies)
+* en **plattform för samtyckeshantering** (för avancerade användare)
 
 ## Installation
 
-First of all, download the plugin:
+Hämta först insticksmodulen:
 
-* [Get latest Legal Notices
-  plugin!](https://github.com/galette-plugins/plugin-legalnotices/releases/latest)
-* [Get Legal Notices plugin nightly
-  build!](https://galette.eu/download/plugins/galette-plugin-legal-notices-dev.tar.bz2)
+* [Hämta senaste Legal
+  Notices-insticksmodulen!](https://github.com/galette-plugins/plugin-legalnotices/releases/latest)
+* [Hämta nattbygget av Legal
+  Notices-insticksmodulen!](https://galette.eu/download/plugins/galette-plugin-legal-notices-dev.tar.bz2)
 
-Extract the downloaded archive into Galette `plugins` directory. For example, on
-Linux (replacing *{url}* and *{version}* with the corresponding values):
+Packa upp det hämtade arkivet i Galettes katalog `plugins`. Under Linux kan du
+till exempel ersätta *{url}* och *{version}* med motsvarande värden:
 
 ```
 $ cd /var/www/html/galette/plugins
@@ -30,59 +30,58 @@ $ wget {url}
 $ tar xjvf galette-plugin-legal-notices-{version}.tar.bz2
 ```
 
-## Database initialisation
+## Initiera databasen
 
-In order to work, this plugin requires several tables in the database. See the
-[Galette plugins management
-interface](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
+Insticksmodulen behöver flera tabeller i databasen för att fungera. Se [Galettes
+gränssnitt för
+insticksmoduler](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
 
-And that’s it; the *Legal Notices* plugin is installed. :)
+Klart, *Legal Notices*-insticksmodulen är installerad. :)
 
-## Plugin usage
+## Använda insticksmodulen
 
-Once the plugin is installed, a *Legal Notices* group is added to the Galette
-menu when a user is logged-in, allowing administrators and staff members to
-define the settings of the plugin and edit the content of the pages.
+När insticksmodulen installerats läggs gruppen *Legal Notices* till i Galettes
+meny när en användare är inloggad. Administratörer och personal kan då ange
+inställningarna och redigera sidornas innehåll.
 
-![Plugin's menu](images/menu.jpg)
+![Insticksmodulens meny](images/menu.jpg)
 
-### Settings
+### Inställningar
 
-![Settings screen](images/settings.jpg)
+![Inställningsvyn](images/settings.jpg)
 
-Several settings allow to change the plugin's behavior:
+Flera inställningar ändrar insticksmodulens beteende:
 
-* **Enable the "Legal Information" page**
-* **Enable the "Terms of Service" page**
-* **Enable the "Privacy Policy" page**
-* **Move links in the "Public pages" menu** : links are added by default in the
-  footer. Enable this option if you want to move them in the "Public pages"
-  menu.
-* **Fallback language for untranslated pages**
-* **Enable the consent manager**
-* **Hide the "Accept all" button** : do not enable this option if you need to
-  comply with the european legislation (GDPR & ePrivacy).
-* **Hide the "I decline" button** : do not enable this option if you need to
-  comply with the european legislation (GDPR & ePrivacy).
-* **Cookie lifetime** : specify the maximum lifetime of the cookie used to store
-  consent information in the browser (in days). After this period, the user's
-  consent will be requested again.
-* **Cookie domain** : use this if you want to get consent once for multiple
-  matching domains. This supposes you are using Klaro! too on the other domains.
-  By default, the current domain is used.
-* **Enable "localStorage"** : by default, consent information is stored in the
-  browser with a cookie. Enable this option if you want to use "locaStorage"
-  instead.
+* **Aktivera sidan ”Juridisk information”**
+* **Aktivera sidan ”Användarvillkor”**
+* **Aktivera sidan ”Integritetspolicy”**
+* **Flytta länkar till menyn ”Offentliga sidor”**: länkarna läggs som standard i
+  sidfoten. Aktivera alternativet om du vill flytta dem till menyn ”Offentliga
+  sidor”.
+* **Reservspråk för oöversatta sidor**
+* **Aktivera samtyckeshanteraren**
+* **Dölj knappen ”Godkänn alla”**: aktivera inte detta alternativ om du behöver
+  följa EU:s lagstiftning (GDPR och ePrivacy).
+* **Dölj knappen ”Jag avböjer”**: aktivera inte detta alternativ om du behöver
+  följa EU:s lagstiftning (GDPR och ePrivacy).
+* **Cookiens livslängd**: ange maximal livslängd i dagar för den cookie som
+  lagrar samtycket i webbläsaren. Därefter efterfrågas användarens samtycke
+  igen.
+* **Cookiedomän**: använd detta om du vill inhämta samtycke en gång för flera
+  matchande domäner. Det förutsätter att du också använder Klaro! på de andra
+  domänerna. Som standard används den aktuella domänen.
+* **Aktivera ”localStorage”**: som standard lagras samtycket i en cookie i
+  webbläsaren. Aktivera alternativet om du vill använda ”localStorage” i
+  stället.
 
-### Pages content
+### Sidornas innehåll
 
-![Pages content screen](images/content.jpg)
+![Vyn för sidornas innehåll](images/content.jpg)
 
-The content of each **page** can be edited in every available **language**.
+Innehållet på varje **sida** kan redigeras på varje tillgängligt **språk**.
 
-It is possible to edit the **page body** with the WYSIWYG editor. The following
-replacements values can be used (refer to the inline help from the user
-interface to get details) :
+Du kan redigera **sidans brödtext** med den visuella redigeraren. Följande
+ersättningsvärden kan användas. Se hjälpen i gränssnittet för detaljer:
 
 * `{ASSO_NAME}`
 * `{ASSO_SLOGAN}`
@@ -94,52 +93,50 @@ interface to get details) :
 * `{ASSO_PHONE_LINK}`
 * `{ASSO_EMAIL_LINK}`
 
-It is also possible to define an **external URL** when such a page already
-exists (on the association's website, for example). If it is defined, editing of
-the page body will be disabled, and users will be redirected to this URL.
+Du kan också ange en **extern URL** om sidan redan finns, till exempel på
+föreningens webbplats. Om den anges inaktiveras redigering av brödtexten och
+användarna omdirigeras till adressen.
 
-If both fields remain empty, the content of the *fallback language* chosen in
-the settings will be displayed to the users.
+Om båda fälten förblir tomma visas innehållet på det *reservspråk* som valts i
+inställningarna.
 
-### About the Consent Manager Platform
+### Om plattformen för samtyckeshantering
 
-> **Note** — Using the Consent Management Plateform (CMP) requires that you
-> understand and know how to write JavaScript code.
+> **Obs** — För att använda plattformen för samtyckeshantering (CMP) behöver du
+> förstå och kunna skriva JavaScript-kod.
 
-Enabling the CMP in the settings does nothing useful on its own. By default, it
-will only display a message about the functional cookies stored by Galette.
+Att aktivera CMP i inställningarna gör i sig inget användbart. Som standard
+visas bara ett meddelande om de funktionella cookies som Galette lagrar.
 
-![Consent Manager modal](images/cmp-modal.jpg)
+![Dialogrutan för samtyckeshantering](images/cmp-modal.jpg)
 
-It will also add a link in the footer to open the Consent Manager after consent
-has already been received.
+Den lägger också till en länk i sidfoten för att öppna samtyckeshanteraren efter
+att samtycke har inhämtats.
 
-![CMP link in footer](images/cmp-footer.jpg)
+![CMP-länk i sidfoten](images/cmp-footer.jpg)
 
-Thus, the CMP is only useful when you add additional external services for which
-user consent is required to enable them in Galette, such as an analytics
-service.
+CMP är alltså bara användbart när du lägger till externa tjänster som kräver
+användarens samtycke för att aktiveras i Galette, till exempel en analystjänst.
 
-![CMP message](images/cmp-message.jpg)
+![CMP-meddelande](images/cmp-message.jpg)
 
-### How to add an external service ?
+### Hur lägger jag till en extern tjänst?
 
-> **Note** — This plugin uses [Klaro!](https://github.com/klaro-org/klaro-js) as
-> its Consent Management Platform (CMP). The following code examples describe
-> how to add a simple additional service. Please, read [Klaro!
-> documentation](https://klaro.org/docs) for further details and a better
-> understanding.
+> **Obs** — Insticksmodulen använder
+> [Klaro!](https://github.com/klaro-org/klaro-js) som plattform för
+> samtyckeshantering (CMP). Kodexemplen nedan visar hur en enkel ytterligare
+> tjänst läggs till. Läs [Klaro!:s dokumentation](https://klaro.org/docs) för
+> fler detaljer och bättre förståelse.
 
-1. First, you have to create a custom template file named
-   `local_klaro_config.html.twig` in the `templates/default` folder of the
-   plugin.
+1. Skapa först en egen mallfil med namnet `local_klaro_config.html.twig` i
+   insticksmodulens katalog `templates/default`.
 
-2. Then, you need to add the service in the CMP. Use the following code in your
-   custom template file (adjust it to your needs ; you can find more details in
-   the documentation of the CMP ; please read the [Annotated Config
-   File](https://klaro.org/docs/integration/annotated-configuration)).
+2. Lägg sedan till tjänsten i CMP. Använd följande kod i din egen mallfil och
+   anpassa den efter dina behov. Mer information finns i CMP-dokumentationen, se
+   [den kommenterade
+   konfigurationsfilen](https://klaro.org/docs/integration/annotated-configuration).
 
-   Example :
+   Exempel:
 
    ```
    <script type="text/javascript">
@@ -156,23 +153,22 @@ service.
    </script>
    ```
 
-   The plugin provides several predefined `purposes` to organize addtional
-   services in the Consent Manager :
+   Insticksmodulen har flera fördefinierade `purposes` för att ordna ytterligare
+   tjänster i samtyckeshanteraren:
 
-   * `functional` (services in this category are mandatory and cannot be
-     declined by the user)
+   * `functional` (tjänster i denna kategori är obligatoriska och kan inte
+     avvisas av användaren)
    * `performance`
    * `analytics`
    * `marketing`
    * `advertising`
 
-3. Finally, you need to add in your custom template file the code provided by
-   the service, *but with minor changes* to the attributes of the `script` tag
-   (for more explanations, read the second part of the [Getting
-   Started](https://klaro.org/docs/getting-started) chapter in the documentation
-   of the CMP).
+3. Lägg till sist koden som tjänsten tillhandahåller i din egen mallfil, *men
+   med mindre ändringar* av attributen i taggen `script`. För mer information,
+   läs andra delen av kapitlet [Getting
+   Started](https://klaro.org/docs/getting-started) i CMP-dokumentationen.
 
-   Example :
+   Exempel:
 
    ```
    <script type="text/plain" data-type="application/javascript" data-src="https://YOUR_MATOMO_URL" data-name="matomo"></script>
