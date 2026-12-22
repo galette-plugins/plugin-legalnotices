@@ -15,7 +15,7 @@ return new PluginDefinition(
     desc: 'Manage legal notices in Galette', //Short description
     author: 'Guillaume AGNIERAY',            //Author
     version: '1.1.0',                        //Version
-    compver: '1.4.0',                        //Galette compatible version
+    compver: '2.0.0',                        //Galette compatible version
     route: 'legalnotices',                   //Routing name and translation domain
     date: '2026-10-08',                      //Release date
     acls: [                                  //Permissions needed
