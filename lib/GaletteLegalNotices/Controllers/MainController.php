@@ -13,6 +13,7 @@ namespace GaletteLegalNotices\Controllers;
 use DI\Attribute\Inject;
 use Galette\Core\I18n;
 use Galette\Controllers\AbstractPluginController;
+use Galette\Controllers\Attributes\Route;
 use GaletteLegalNotices\Entity\Pages;
 use GaletteLegalNotices\Entity\Settings;
 use Slim\Exception\HttpNotFoundException;
@@ -40,18 +41,19 @@ class MainController extends AbstractPluginController
      * @param ?string $lang Language
      * @param ?string $name Page name
      */
+    #[Route(name: 'legalnotices_pages', pattern: '/pages[/{lang}/{name}]')]
     public function listPages(Response $response, ?string $lang = null, ?string $name = null): Response
     {
         $lang ??= $this->preferences->pref_lang;
         $name ??= Pages::DEFAULT_NAME;
 
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->factory->make(Pages::class);
         //all pages are listed
         $pages->checkUpdate();
 
-        if ($this->session->page_settings) {
-            $page = new \ArrayObject($this->session->page_settings);
-            $this->session->page_settings = null;
+        $kept = $this->pullFormValues('legalnotices_page');
+        if ($kept !== null) {
+            $page = new \ArrayObject($kept);
         } else {
             $page = $pages->getPages($name, $lang);
         }
@@ -79,6 +81,7 @@ class MainController extends AbstractPluginController
     /**
      * Change page
      */
+    #[Route(name: 'legalnotices_page_change', pattern: '/pages/change', methods: 'POST')]
     public function changePage(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -99,10 +102,11 @@ class MainController extends AbstractPluginController
     /**
      * Edit page
      */
+    #[Route(name: 'legalnotices_page_edit', pattern: '/pages', methods: 'POST')]
     public function editPage(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->factory->make(Pages::class);
         $invalid_url = false;
         $errors_detected = [];
 
@@ -152,14 +156,14 @@ class MainController extends AbstractPluginController
         }
 
         if (!empty($errors_detected)) {
-            $this->session->page_settings = [
+            $this->keepFormValues('legalnotices_page', [
                 'name' => $cur_name,
                 'lang' => $cur_lang,
                 'body' => $body,
                 'url' => $url,
                 'label' => $post['cur_label'],
                 'invalid_url' => $invalid_url,
-            ];
+            ]);
 
             foreach ($errors_detected as $error) {
                 $this->flash->addMessage(
@@ -188,11 +192,12 @@ class MainController extends AbstractPluginController
      *
      * @param string|null $name One of 'legal-information', 'terms-of-service' or 'privacy-policy'
      */
+    #[Route(name: 'legalnotices_page', pattern: '/{name:legal-information|terms-of-service|privacy-policy}', requiresAuth: false)]
     public function viewPage(Request $request, Response $response, I18n $i18n, ?string $name = null): Response
     {
         $lang = $i18n->getID();
         $login = $this->login;
-        $pages = new Pages($this->preferences, $this->routeparser);
+        $pages = $this->factory->make(Pages::class);
         $plugin_settings = new Settings($this->zdb);
         $translated = true;
 
@@ -243,16 +248,15 @@ class MainController extends AbstractPluginController
     /**
      * Settings
      */
+    #[Route(name: 'legalnotices_settings', pattern: '/settings')]
     public function settings(Response $response): Response
     {
         $plugin_settings = new Settings($this->zdb);
         $settings_fields = $plugin_settings->getFieldsNames();
-        $settings = [];
+        $settings = $this->pullFormValues('legalnotices_settings');
 
-        if ($this->session->entered_settings) {
-            $settings = $this->session->entered_settings;
-            $this->session->entered_settings = null;
-        } else {
+        if ($settings === null) {
+            $settings = [];
             foreach ($settings_fields as $fieldname) {
                 $settings[$fieldname] = $plugin_settings->$fieldname;
             }
@@ -277,13 +281,14 @@ class MainController extends AbstractPluginController
     /**
      * Store Settings
      */
+    #[Route(name: 'legalnotices_store_settings', pattern: '/settings', methods: 'POST')]
     public function storeSettings(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
         $plugin_settings = new Settings($this->zdb);
         $errors_detected = [];
 
-        if ($this->login->isAdmin()) {
+        if ($this->accessControl->can('legalnotices:configure')) {
             $plugin_settings->check($post);
             $stored = $plugin_settings->store();
             if ($stored) {
@@ -297,7 +302,7 @@ class MainController extends AbstractPluginController
         }
 
         if ($errors_detected !== []) {
-            $this->session->entered_settings = $post;
+            $this->keepFormValues('legalnotices_settings', $post);
             foreach ($errors_detected as $error) {
                 $this->flash->addMessage(
                     'error_detected',

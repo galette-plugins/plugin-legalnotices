@@ -50,15 +50,17 @@ class PluginGaletteLegalnotices extends GaletteTestCase
     /**
      * Get menu items routes
      *
+     * @param string $menu Menu key
+     *
      * @return array<string>
      */
-    private function getMenuRoutes(): array
+    private function getMenuRoutes(string $menu): array
     {
         $plugin = $this->container->get(\GaletteLegalNotices\PluginGaletteLegalnotices::class);
         $menus = $plugin->getMenus();
         return array_map(
             fn($item) => $item['route']['name'],
-            $menus['plugin_legalnotices']['items'] ?? []
+            $menus[$menu]['items'] ?? []
         );
     }
 
@@ -68,20 +70,50 @@ class PluginGaletteLegalnotices extends GaletteTestCase
     public function testGetMenus(): void
     {
         $this->logSuperAdmin();
-        $this->assertSame(
-            [
-                'legalnotices_pages',
-                'legalnotices_settings',
-            ],
-            $this->getMenuRoutes()
-        );
+        $this->assertSame(['legalnotices_pages'], $this->getMenuRoutes('plugin_legalnotices'));
+        //settings are in the configuration menu
+        $this->assertSame(['legalnotices_settings'], $this->getMenuRoutes('configuration'));
         $this->login->logout();
 
         $member = $this->getMemberOne();
         $mdata = $this->dataAdherentOne();
         $this->assertTrue($this->login->login($mdata['login_adh'], $mdata['mdp_adh']));
         $this->assertSame($mdata['login_adh'], $member->login);
-        $this->assertSame([], $this->getMenuRoutes());
+        $this->assertSame([], $this->getMenuRoutes('plugin_legalnotices'));
+        $this->assertSame([], $this->getMenuRoutes('configuration'));
+        $this->login->logout();
+
+        //staff members edit pages, settings stay for administrators
+        $staff_member = $this->getStaffMember($member);
+        try {
+            $this->assertTrue($this->login->login($mdata['login_adh'], $mdata['mdp_adh']));
+            $this->assertTrue($this->login->isStaff());
+            $this->assertSame(['legalnotices_pages'], $this->getMenuRoutes('plugin_legalnotices'));
+            $this->assertSame([], $this->getMenuRoutes('configuration'));
+        } finally {
+            $this->login->logout();
+            $this->resetStaffStatus($staff_member, $member);
+        }
+    }
+
+    /**
+     * Permissions are declared in the plugin domain
+     */
+    public function testGetPermissions(): void
+    {
+        $plugin = $this->container->get(\GaletteLegalNotices\PluginGaletteLegalnotices::class);
+        $permissions = $plugin->getPermissions();
+        $this->assertSame(
+            ['legalnotices:pages', 'legalnotices:configure'],
+            array_map(fn($permission) => $permission->name, $permissions)
+        );
+        $this->assertSame(
+            [
+                \Galette\Core\Authentication::ACCESS_STAFF,
+                \Galette\Core\Authentication::ACCESS_ADMIN
+            ],
+            array_map(fn($permission) => $permission->level, $permissions)
+        );
     }
 
     /**
@@ -112,10 +144,10 @@ class PluginGaletteLegalnotices extends GaletteTestCase
         $this->setSetting('enable_legal_information', '1');
         $this->assertSame(['legalnotices_page'], array_map(
             fn($item) => $item['route']['name'],
-            $plugin->getPublicMenuItems()
+            $plugin->getPublicMenuItems($this->preferences, $this->login)
         ));
 
         $this->setRawPreference($name, \Galette\Enums\PublicPageVisibility::Inherit->value);
-        $this->assertSame([], $plugin->getPublicMenuItems());
+        $this->assertSame([], $plugin->getPublicMenuItems($this->preferences, $this->login));
     }
 }

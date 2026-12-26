@@ -7,7 +7,7 @@
 {% extends 'page.html.twig' %}
 
 {% block content %}
-    {% if login.isAdmin() %}
+    {% if can('legalnotices:configure') %}
         <form action="{{ url_for("legalnotices_store_settings") }}" method="post" enctype="multipart/form-data" class="ui form">
             <div class="ui segment">
                 <h2 class="ui horizontal left aligned divider tiny header">
@@ -114,7 +114,7 @@
 {% endblock %}
 
 {% block javascripts %}
-        <script type="text/javascript">
+        <script nonce="{{ csp_nonce() }}">
             $(function(){
                 let _enable_localstorage = document.getElementById('enable_localstorage');
                 let _cookie_expiration = document.getElementById('cookie_expiration_field');
